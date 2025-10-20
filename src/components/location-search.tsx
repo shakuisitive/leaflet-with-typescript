@@ -12,7 +12,6 @@ export const LocationSearch = ({ onPlaceClick }: LocationSearchProps) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = await search(term);
     setPlaces(await search(term));
   };
 
@@ -38,7 +37,7 @@ export const LocationSearch = ({ onPlaceClick }: LocationSearchProps) => {
             <p className="text-sm">{place.name}</p>
             <button
               onClick={() => onPlaceClick(place)}
-              className="bg-blue-500 text-xs text-white font-bold p-1 rounded"
+              className="bg-blue-500 text-xs text-white font-bold p-1 rounded cursor-pointer"
             >
               Go
             </button>

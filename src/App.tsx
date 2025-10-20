@@ -6,13 +6,15 @@ import { useState } from "react";
 const App = () => {
   const [place, setPlace] = useState<null | Place>(null);
 
+  const onPlaceClick = (place: Place) => setPlace(place);
+
   return (
-    <div className="h-screen w-screen grid grid-cols-12 border">
-      <div className="col-span-3 border p-2">
-        <LocationSearch onPlaceClick={(p) => setPlace(p)} />
+    <div className="h-screen w-screen grid grid-cols-12 ">
+      <div className="col-span-3  p-2">
+        <LocationSearch onPlaceClick={onPlaceClick} />
       </div>
 
-      <div className="col-span-9 border border-red-500">
+      <div className="col-span-9 ">
         <Map place={place} />
       </div>
     </div>
